@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SignalDock</title>
+    <link rel="stylesheet" href="/ui/styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div>
+        <div class="brand">SignalDock</div>
+        <div class="subtitle">Feedback intelligence hub (prototype)</div>
+      </div>
+      <div class="pill">Cloudflare Workers + D1 + Workflows + AI</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Summary</h2>
+        <div id="summary" class="mono">Loading…</div>
+      </section>
+
+      <section class="card">
+        <h2>Top Themes (7d)</h2>
+        <div id="themes" class="mono">Loading…</div>
+      </section>
+
+      <section class="card full">
+        <h2>Urgent Queue</h2>
+        <div class="controls">
+          <label>
+            Days:
+            <input id="days" type="number" value="7" min="1" max="90" />
+          </label>
+          <button id="refresh">Refresh</button>
+        </div>
+        <div id="urgent" class="list">Loading…</div>
+      </section>
+
+      <section class="card full">
+        <h2>Admin (Demo)</h2>
+        <p class="hint">
+          Trigger AI analysis workflow. Send header <span class="mono">x-admin-token</span>.
+        </p>
+        <div class="controls">
+          <input id="adminToken" placeholder="Admin token (x-admin-token)" />
+          <button id="runWorkflow">Run Workflow</button>
+          <span id="adminStatus" class="mono"></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="/ui/dashboard.js"></script>
+  </body>
+</html>
